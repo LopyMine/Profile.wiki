@@ -7,7 +7,7 @@ Custom Animation in PatPat mod can be created via vanilla resourcepacks. Basicly
 
 You can read more about each of these files below.
 
-# CA Priority
+# About CA Priority
 Yes, each custom animation have own priority.
 When someone interacting with entity, the first custom animation will be used that meets three criteria:
 - Entity Type
@@ -19,11 +19,11 @@ If there are some custom animations that meets the criteria, then the order is a
 * If custom animations are in the same resource pack, then will be used custom animation with the higher [priority](#priority).
 * * If the priority is the same, then it's sorted based on the file path.
 
-# CA Texture
+# About CA Texture
 
-# CA Settings
+# About CA Settings
 
-# CA Sound(s)
+# About CA Sound(s)
 
 
 
