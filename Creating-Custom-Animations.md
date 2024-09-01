@@ -34,74 +34,73 @@ One of the main things in custom animation is the **animation texture**. Basical
 
 # Custom Animation Settings
 
-Now we need to create config file for our animation. It can be only in `.json` and `.json5` format. We will use `.json5` to comment each setting.
+Now we need to create config file for our animation. It can be only in `.json` and `.json5` format.
 
 1) First, let's find out what options exist:
 
-# Описание параметров конфигурации
 ### `version` ![required](https://www.iconsdb.com/icons/download/red/star-11-16.ico)
-> Версия: 1.0.0
+> Version: 1.0.0
 
-Параметр указывает на версию конфигурационного файла. Он необходим для того, чтобы мод мог определить версию конфига и обрабатывать параметры соответственно. Если конфигурационный файл был создан в старой версии, мод уведомит о необходимости его обновления. Если же файл создан в более новой версии, мод попросит обновления для поддержки новых параметров. Обычно указывается максимальная версия, соответствующая используемым параметрам. Указывается строка с 3 числами через точку без пробелов
+Indicates version of the config file. This is necessary so that in the future the mod can process old config formats. Specify a string with 3 numbers separated by a dot without spaces
 
 ### `priority`
-> Версия: 1.0.0 | Значение по умолчанию: 0
+> Version: 1.0.0 | Значение по умолчанию: 0
 
-Параметр указывает на приоритет конфигурационного файла. Файлы анимации из одного ресурс пака выбираются по порядку убывания приоритета. Если приоритет одинаковый, то сравниваются пути файлов (например '/setting/test1/custom_hand.json' и '/setting/test2/custom_hand.json'). Указывается число от `-2147483648` до `2147483647`
-> Старайтесь избегать крайностей, не ставьте параметр в максимальное или минимальное значение, диапазона [-10000, 10000] более чем достаточно!
+Indicates priority of custom animation. Custom Animations from one resource pack selects in descending order of priority. If the priority is the same for some animations, then they priority will depends from their path(for example, '/setting/test1/custom_hand.json' and '/setting/test2/custom_hand.json', first will have higher priority than second). Specify a number from `-2147483648` to `2147483647`...
+> Try to avoid min and max values, range [-10000, 10000] is more than enough!
 
 ### `animation` ![required](https://www.iconsdb.com/icons/download/red/star-11-16.ico)
-> Версия: 1.0.0
+> Version: 1.0.0
 
 Содержит параметры анимации, такие как параметры кадра и звук. Принимается объект animation. [Описание параметров объекта 'animation'](#описание-параметров-объекта-animation)
 
 ### `override`
-> Версия: 1.0.0 | Значение по умолчанию: false
+> Version: 1.0.0 | Значение по умолчанию: false
 
 Параметр указывает??? Принимает логические значения `true` или `false` (Да/Нет)
 
 ### `blacklist`
-> Версия: 1.0.0 | Значение по умолчанию: false
+> Version: 1.0.0 | Значение по умолчанию: false
 
 Параметр указывает, является ли список entities черным списком. Принимает логические значения `true` или `false` (Да/Нет)
 * Если значение `false`, то анимация применяется только на сущности, перечисленных в поле [entities](#entities-)
 * Если значение `true`, то анимация применяется на все сущности, не перечисленных в поле [entities](#entities-)
 
 ### `entities` ![required](https://www.iconsdb.com/icons/download/red/star-11-16.ico)
-> Версия: 1.0.0
+> Version: 1.0.0
 
 В данном параметре перечислены сущности, на которых действует данная анимация или наоборот, если значение [blacklist](#blacklist) = `true`. Если нужно указать один тип сущности, то параметр может быть просто значением (строкой например), в других случаях указывается список значений. Значением является либо строка - тип сущности (например 'minecraft:player'), либо объект entity. [Описание параметров объекта 'entity'](#описание-параметров-объекта-entity). Также можно сразу указать всех сущностей строкой `'all'`
 
 ## Описание параметров объекта 'animation'
 ### `texture` ![required](https://www.iconsdb.com/icons/download/red/star-11-16.ico)
-> Версия: 1.0.0
+> Version: 1.0.0
 
 В параметре указывается путь до текстуры, которая будет отображаться при проигрывании анимации. Указывается строка - путь до текстуры. Также можно указать идентификатор пространства (по английски: namespace) в формате `'namespace:путь'` (По умолчанию в модификации namespace = patpat, стандартные текстуры майнкрафта лежат в namespace = minecraft). Грубо говоря, namespace это название папки в ресурс паке после корневой папки 'assets'. Так же в пути необязательно указывать папку 'textures/', если она отсутствует, мод добавит её самостоятельно. Если у текстуры несколько кадров, каждый кадр должен иметь одинаковую ширину.  
 **Внимание:** Текстура должна всегда располагаться в папке 'textures/', т.к. мод ищет ее там!
 
 ### `duration` ![required](https://www.iconsdb.com/icons/download/red/star-11-16.ico)
-> Версия: 1.0.0
+> Version: 1.0.0
 
 Параметр указывает длительность анимации в миллисекундах. Принимает положительное целое число.
 
 ### `frame` ![required](https://www.iconsdb.com/icons/download/red/star-11-16.ico)
-> Версия: 1.0.0
+> Version: 1.0.0
 
 Указывает параметры кадров. Принимает объект frame. [Описание параметров объекта 'frame'](#описание-параметров-объекта-frame)
 
 ### `sound` ![required](https://www.iconsdb.com/icons/download/red/star-11-16.ico)
-> Версия: 1.0.0
+> Version: 1.0.0
 
 Указывает звук, который будет проигрываться с анимацией. Принимает строку `'namespace:звук'` (Её можно взять из команды /playsound "Название звука", например `minecraft:entity.goat.screaming.ambient`) или объект sound. [Описание параметров объекта 'sound'](#описание-параметров-объекта-sound)
 
 ## Описание параметров объекта 'frame'
 ### `totalFrames` ![required](https://www.iconsdb.com/icons/download/red/star-11-16.ico)
-> Версия: 1.0.0
+> Version: 1.0.0
 
 Указывает итоговое количество кадров в текстуре. Принимает целое число.
 
 ### `scaleX`
-> Версия: 1.0.0 | Значение по умолчанию: 0.9
+> Version: 1.0.0 | Значение по умолчанию: 0.9
 
 Указывает коэффициент ширины текстуры в мире. Если число будет в 2 раза больше, текстура станет в 2 раза шире. При значении 1 текстура масштабируется до 1 блока, сохраняя пропорции. Принимает дробное число.
 
