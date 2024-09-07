@@ -2,10 +2,13 @@
 
 Custom Animation in PatPat mod can be created through vanilla resource packs. Basically, your resource pack must have two main files, it's:
 - Animation Texture
-- Animation Settings
+- Animation Config
 - (**Optional**) Animation Sound(s)
 
 Let's try to create our own resource pack with custom animation for PatPat Mod.
+
+**To get started, I recommend downloading this template resource pack [here](#template-resource-pack). This is optional.**
+
 
 # Custom Animation Texture
 One of the main things in custom animation is the animation texture. Basically, your texture just will store all frames of your animation in one `.png` file.
@@ -32,7 +35,7 @@ Let's try to create texture which will store animated 2D piston. Also, we will t
 
 <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/creating_animation_texture_4.png?raw=true" width="600px" alt="showcase"/>
 
-# Custom Animation Settings
+# Custom Animation Config
 
 Now we need to create a config file for our animation. It can be only `.json` and `.json5`.
 
@@ -218,22 +221,22 @@ Indicates an entity name. Entity name means entity name, not entity type name. F
 
 Indicates entity UUID. Usually you will use it to specify your animation on a specific player, which has its own unique UUID. For example, I want to use my animation only at player `LopyMine`, I will write here his UUID: `192e3748-12d5-4573-a8a5-479cd394a1dc`.
 
-## Example of Custom Animation Settings
+## Example of Custom Animation Config
 
-PatPat Mod has own example of Custom Animation Settings, you can look at it [here]().
+PatPat Mod has own example of Custom Animation Config, you can look at it [here]().
 
-## Creating Own Custom Animation Settings File
+## Creating Own Custom Animation Config File
 
 Well, now we know what options exist.
 
-1) Let's try to create our own simple settings file based on this [example](#example-of-custom-animation-settings):
+1) Let's try to create our own simple config file based on this [example](#example-of-custom-animation-config):
 
 `animated_piston.json5`
 ```json5
 {
 	"version": "1.0.0",
 	"animation": {
-		"texture": "patpat:textures/animated_piston.png",
+		"texture": "patpat:textures/animated_piston_texture.png",
 		"duration": 300,
 		"frame": {
 			"totalFrames": 5,
@@ -381,6 +384,10 @@ Here is what we want to add:
 <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/video_preview_2.png?raw=true" width="450px" alt="showcase" title="*Open Video on YouTube*"/>
 </a></p>
 
-## Example Ready-To-Use Resource Pack
+# Example Ready-To-Use Resource Pack
 
-If you want, you can download ready-to-use resource pack with custom animation **[here]()**. This resource pack was based on this wiki. You can do whatever you want with it for free, use/change, etc.
+If you want, you can download ready-to-use resource pack with custom animation **[here](https://github.com/LopyMine/Profile/tree/main/files/Ready-To-Use%20Resource%20Pack)**. This resource pack was based on this wiki. You can do whatever you want with it for free, use/change, etc.
+
+# Template Resource Pack
+
+If you want, you can download template resource pack **[here](https://github.com/LopyMine/Profile/tree/main/files/Template%20Resource%20Pack)**. This resource pack just contains some folders and files which you will need to edit. You can do whatever you want with it for free, use/change, etc.
