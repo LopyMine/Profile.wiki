@@ -13,9 +13,9 @@ Let's try to create our own resource pack with custom animation for PatPat Mod.
 # Custom Animation Texture
 One of the main things in custom animation is the animation texture. Basically, your texture just will store all frames of your animation in one `.png` file.
 
-Let's try to create texture which will store animated 2D piston. Also, we will try to make it only for zombies.
+Let's try to create texture which will store animated 2D piston.
 
-1) First, we need to get side piston texture:
+1) First, we need to get side piston texture (I got it from Minecraft Assets):
 
 <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/creating_animation_texture_0.png?raw=true" width="600px" alt="showcase"/>
 
@@ -37,7 +37,7 @@ Let's try to create texture which will store animated 2D piston. Also, we will t
 
 # Custom Animation Config
 
-Now we need to create a config file for our animation. It can be only `.json` and `.json5`.
+Now we need to create a config file for our animation. It can be only `.json` and `.json5`. You can put this file in any subfolder of the `assets/patpat/` folder.
 
 1) First, let's find out what options exist:
 
@@ -223,9 +223,9 @@ Indicates entity UUID. Usually you will use it to specify your animation on a sp
 
 ## Example of Custom Animation Config
 
-PatPat Mod has own example of Custom Animation Config, you can look at it [here]().
+PatPat Mod has own example of Custom Animation Config with all options, you can look at it [here]().
 
-## Creating Own Custom Animation Config File
+## Creating Own Custom Animation Config
 
 Well, now we know what options exist.
 
@@ -277,7 +277,7 @@ And finally, let's try to add our own sound for custom animation. Actually, ther
 
 <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/adding_sound_2.png?raw=true" width="600px" alt="showcase"/>
 
-2) Because we will need to convert our sound from `.mp3` to `.ogg`. For it, you can use any online converter.
+2) **Because we will need to convert our sound from `.mp3` to `.ogg`. For it, you can use any online converter. You cannot just rename file!** 
 
 <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/adding_sound_1.png?raw=true" width="600px" alt="showcase"/>
 
@@ -285,8 +285,8 @@ And finally, let's try to add our own sound for custom animation. Actually, ther
 
 ## Registering Sound
 
-1) First, we need to put this sound to `assets/namespace/sounds/` folder, for us `namespace` will be `patpat` folder.
-   Second, we need to create file at `assets/namespace/sounds.json` and register our sound it. You can read this [wiki](https://minecraft.fandom.com/wiki/Sounds.json) to know more about this file.
+1) First, we need to put this sound to `assets/namespace/sounds/` folder (for us `namespace` will be `patpat` folder).
+   Second, we need to create file at `assets/namespace/sounds.json` and register our sound in it. You can read this [wiki](https://minecraft.fandom.com/wiki/Sounds.json) to know more about this file.
 
 <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/adding_sound_0.png?raw=true" width="600px" alt="showcase"/>
 
