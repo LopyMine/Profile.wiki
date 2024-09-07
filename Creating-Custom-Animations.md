@@ -1,226 +1,344 @@
 # About Custom Animations
 
-Custom Animation in PatPat mod can be created via vanilla resourcepacks. Basicly, your resourcepack must have two main files, it's:
+Custom Animation in PatPat mod can be created through vanilla resource packs. Basically, your resource pack must have two main files, it's:
 - Animation Texture
 - Animation Settings
-- (**Optional**) Animation Sound(s) 
+- (**Optional**) Animation Sound(s)
 
-Let's try to create our own resourcepack with custom animation for PatPat Mod.
+Let's try to create our own resource pack with custom animation for PatPat Mod.
 
 # Custom Animation Texture
-One of the main things in custom animation is the **animation texture**. Basically, your texture just will store all frames of your animation in one `.png` texture. Let's try to create texture which will store animated 2D piston.
+One of the main things in custom animation is the animation texture. Basically, your texture just will store all frames of your animation in one `.png` file.
 
-1) First, we need to get side piston texture
+Let's try to create texture which will store animated 2D piston. Also, we will try to make it only for zombies.
 
-[Picture here]
+1) First, we need to get side piston texture:
 
-2) Second, we need to open it, add some frames, and edit each
+<img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/creating_animation_texture_0.png?raw=true" width="600px" alt="showcase"/>
+
+2) Second, we need to open it, rotate it, and add some frames:
 
 *I will use Aseprite for this, you can use any other program*
 
-[Picture here]
+<img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/creating_animation_texture_1.png?raw=true" width="600px" alt="showcase"/>
 
-2.1) Let's add some frames
+3) Let's animate each frame:
 
-[Picture here]
+<img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/creating_animation_texture_2.png?raw=true" width="600px" alt="showcase"/>
 
-2.2) Let's animate each frame
+<img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/creating_animation_texture_3.png?raw=true" width="600px" alt="showcase"/>
 
-[Picture here]
+4) Let's save our texture and done!
 
-3) Let's save our texture and done! 
-
-[Picture here]
+<img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/creating_animation_texture_4.png?raw=true" width="600px" alt="showcase"/>
 
 # Custom Animation Settings
 
-Now we need to create config file for our animation. It can be only in `.json` and `.json5` format.
+Now we need to create a config file for our animation. It can be only `.json` and `.json5`.
 
 1) First, let's find out what options exist:
 
-### `version` ![required](https://www.iconsdb.com/icons/download/red/star-11-16.ico)
-> Version: 1.0.0
+## Main Options
+### `version` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/required.png?raw=true" width="60px" alt="status"/>
+> Version: `1.0.0` | Type: `String` | Example: `1.5.2`
 
-Indicates version of the config file. This is necessary so that in the future the mod can process old config formats. Specify a string with 3 numbers separated by a dot without spaces
+Indicates a version of the config file. This is necessary so that in the future the mod can process old config options. Specify a string with three numbers separated by a dot without spaces.
 
-### `priority`
-> Version: 1.0.0 | Значение по умолчанию: 0
+### `priority` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/optional.png?raw=true" width="60px" alt="status"/>
+> Version: `1.0.0` | Type: `Integer` | Example: `10` | Default Value: `0`
 
-Indicates priority of custom animation. Custom Animations from one resource pack selects in descending order of priority. If the priority is the same for some animations, then they priority will depends from their path(for example, '/setting/test1/custom_hand.json' and '/setting/test2/custom_hand.json', first will have higher priority than second). Specify a number from `-2147483648` to `2147483647`...
-> Try to avoid min and max values, range [-10000, 10000] is more than enough!
+Indicates priority of custom animation. Specify a number from `-2147483648` to `2147483647`.
 
-### `animation` ![required](https://www.iconsdb.com/icons/download/red/star-11-16.ico)
-> Version: 1.0.0
+**Try to avoid MIN and MAX values, range [-10000, 10000] is more than enough!**
 
-Содержит параметры анимации, такие как параметры кадра и звук. Принимается объект animation. [Описание параметров объекта 'animation'](#описание-параметров-объекта-animation)
+<details>
+<summary>How Priority Works?</summary>
+<br>
 
-### `override`
-> Version: 1.0.0 | Значение по умолчанию: false
+>Each custom animation has its own priority.
+>When someone interacts with an entity, the first custom animation will be used that meets three criteria:
+>
+>- Entity Type
+>- Entity Name
+>- Entity UUID
+>
+>If there are some custom animations that meet the criteria, then the order is adjusted as follows:
+>* If custom animations are in different resource packs, then will be used custom animation from resource pack with a higher priority will be used
+>* If custom animations are in the same resource pack, then will be used custom animation with the higher [priority](#priority-img-srcimgoptionalpng-width60px-altstatus).
+>* * If the priority is the same, then it's sorted based on the file path.
+</details>
 
-Параметр указывает??? Принимает логические значения `true` или `false` (Да/Нет)
+### `animation` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/required.png?raw=true" width="60px" alt="status"/>
+> Version: `1.0.0` | See "[About "animation" Object](#about-animation-object)"
 
-### `blacklist`
-> Version: 1.0.0 | Значение по умолчанию: false
+Contains animation settings, like duration, sounds, etc.
 
-Параметр указывает, является ли список entities черным списком. Принимает логические значения `true` или `false` (Да/Нет)
-* Если значение `false`, то анимация применяется только на сущности, перечисленных в поле [entities](#entities-)
-* Если значение `true`, то анимация применяется на все сущности, не перечисленных в поле [entities](#entities-)
+### `blacklist` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/optional.png?raw=true" width="60px" alt="status"/>
+> Version: `1.0.0` | Type: `Boolean` | Example: `false` or `true` | Default Value: `false`
 
-### `entities` ![required](https://www.iconsdb.com/icons/download/red/star-11-16.ico)
-> Version: 1.0.0
+Switch `entities` list to whitelist[false] mode, or blacklist[true].
+* If `true`, then the list will work like a blacklist. Will be accepted all entities, except entities from `entities` list
+* If `false`, then the list will work like a whitelist. Will be accepted only entities from `entities` list
 
-В данном параметре перечислены сущности, на которых действует данная анимация или наоборот, если значение [blacklist](#blacklist) = `true`. Если нужно указать один тип сущности, то параметр может быть просто значением (строкой например), в других случаях указывается список значений. Значением является либо строка - тип сущности (например 'minecraft:player'), либо объект entity. [Описание параметров объекта 'entity'](#описание-параметров-объекта-entity). Также можно сразу указать всех сущностей строкой `'all'`
+### `entities` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/required.png?raw=true" width="60px" alt="status"/>
+> Version: `1.0.0` | See "[About "entity" Object](#about-entity-object)"
 
-## Описание параметров объекта 'animation'
-### `texture` ![required](https://www.iconsdb.com/icons/download/red/star-11-16.ico)
-> Version: 1.0.0
+Contains entities on which this animation will play. You can set it to `all` to select all entities.
 
-В параметре указывается путь до текстуры, которая будет отображаться при проигрывании анимации. Указывается строка - путь до текстуры. Также можно указать идентификатор пространства (по английски: namespace) в формате `'namespace:путь'` (По умолчанию в модификации namespace = patpat, стандартные текстуры майнкрафта лежат в namespace = minecraft). Грубо говоря, namespace это название папки в ресурс паке после корневой папки 'assets'. Так же в пути необязательно указывать папку 'textures/', если она отсутствует, мод добавит её самостоятельно. Если у текстуры несколько кадров, каждый кадр должен иметь одинаковую ширину.  
-**Внимание:** Текстура должна всегда располагаться в папке 'textures/', т.к. мод ищет ее там!
+## About "animation" Object
+### `texture` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/required.png?raw=true" width="60px" alt="status"/>
+> Version: `1.0.0` | Type: `String` | Example: `patpat:textres/path/to/texture.png`
 
-### `duration` ![required](https://www.iconsdb.com/icons/download/red/star-11-16.ico)
-> Version: 1.0.0
+Contains a path to texture that will be used on playing animation.
 
-Параметр указывает длительность анимации в миллисекундах. Принимает положительное целое число.
+**All animation textures should be in 'textures/' folder, because mod will search texture in this folder!**
 
-### `frame` ![required](https://www.iconsdb.com/icons/download/red/star-11-16.ico)
-> Version: 1.0.0
+### `duration` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/required.png?raw=true" width="60px" alt="status"/>
+> Version: `1.0.0` | Type: `Integer` | Example: `300`
 
-Указывает параметры кадров. Принимает объект frame. [Описание параметров объекта 'frame'](#описание-параметров-объекта-frame)
+Indicates animation duration in ms. Cannot be negative.
 
-### `sound` ![required](https://www.iconsdb.com/icons/download/red/star-11-16.ico)
-> Version: 1.0.0
+### `frame` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/required.png?raw=true" width="60px" alt="status"/>
+> Version: `1.0.0` | See "[About "frame" Object](#about-frame-object)"
 
-Указывает звук, который будет проигрываться с анимацией. Принимает строку `'namespace:звук'` (Её можно взять из команды /playsound "Название звука", например `minecraft:entity.goat.screaming.ambient`) или объект sound. [Описание параметров объекта 'sound'](#описание-параметров-объекта-sound)
+Contains frame settings, like total frames count, offsets, scaling, etc.
 
-## Описание параметров объекта 'frame'
-### `totalFrames` ![required](https://www.iconsdb.com/icons/download/red/star-11-16.ico)
-> Version: 1.0.0
+### `sound` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/required.png?raw=true" width="60px" alt="status"/>
+> Version: `1.0.0` | See "[About "sound" Object](#about-sound-object)"
 
-Указывает итоговое количество кадров в текстуре. Принимает целое число.
+Indicates a sound that will be played with animation, and optionally sound min/max pitch and volume.
 
-### `scaleX`
-> Version: 1.0.0 | Значение по умолчанию: 0.9
+## About "frame" Object
+### `totalFrames` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/required.png?raw=true" width="60px" alt="status"/>
+> Version: `1.0.0` | Type: `Integer` | Example: `5`
 
-Указывает коэффициент ширины текстуры в мире. Если число будет в 2 раза больше, текстура станет в 2 раза шире. При значении 1 текстура масштабируется до 1 блока, сохраняя пропорции. Принимает дробное число.
+Indicates total frames at your [texture](#custom-animation-texture).
 
-### `scaleY`
-> Версия: 1.0.0 | Значение по умолчанию: 0.9
+### `scaleX` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/optional.png?raw=true" width="60px" alt="status"/>
+> Version: `1.0.0` | Type: `Double` | Example: `1.5` | Default Value: `0.9`
 
-Указывает коэффициент высоты текстуры в мире. Если число будет в 2 раза больше, текстура станет в 2 раза выше. При значении 1 текстура масштабируется до 1 блока, сохраняя пропорции. Принимает дробное число.
+Indicates texture scaling by X axis. For example, if the value is `2.0`, then the texture will be two times larger.
 
-### `offsetX`
-> Версия: 1.0.0 | Значение по умолчанию: 0.0
+### `scaleY` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/optional.png?raw=true" width="60px" alt="status"/>
+> Version: `1.0.0` | Type: `Double` | Example: `1.5` | Default Value: `0.9`
 
-Указывает смещение текстуры по горизонтали относительно центра. Принимает дробное число.
+Indicates texture scaling by Y axis. For example, if the value is `2.0`, then the texture will be two times larger.
 
-### `offsetY`
-> Версия: 1.0.0 | Значение по умолчанию: 0.0
+### `offsetX` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/optional.png?raw=true" width="60px" alt="status"/>
+> Version: `1.0.0` | Type: `Double` | Example: `-1.5` | Default Value: `0.0`
 
-Указывает смещение текстуры по вертикали относительно центра. Принимает дробное число.
+Indicates texture offset by X axis.
 
-### `offsetZ`
-> Версия: 1.0.0 | Значение по умолчанию: 0.0
+### `offsetY` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/optional.png?raw=true" width="60px" alt="status"/>
+> Version: `1.0.0` | Type: `Double` | Example: `1.5` | Default Value: `0.0`
 
-Указывает смещение текстуры по глубине относительно центра, чем больше значение, тем дальше анимация от игрока и наоборот. Принимает дробное число.
+Indicates texture offset by Y axis.
 
-![Desktop2024 05 27-22 04 37 01](https://github.com/nikita51bot/nikita51bot/assets/89354519/24f8cb5d-6fa4-4b17-af2c-7c06403c5452)
+### `offsetZ` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/optional.png?raw=true" width="60px" alt="status"/>
+> Version: `1.0.0` | Type: `Double` | Example: `-1.5` | Default Value: `0.0`
 
-## Описание параметров объекта 'sound'
-### `id` ![required](https://www.iconsdb.com/icons/download/red/star-11-16.ico)
-> Версия: 1.0.0
+Indicates texture offset by Z axis.
 
-Указывает идентификатор звука, который будет проигрываться с анимацией. Принимает строку `'namespace:звук'`.
+## About 'sound' Object
+### `id` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/required.png?raw=true" width="60px" alt="status"/>
+> Version: `1.0.0` | Type: `String` | Example: `patpat:pat_sound`
 
-### `minPitch`
-> Версия: 1.0.0 | Значение по умолчанию: 1.0
+Indicates sound id.
 
-Указывает минимальное значение тональности звука. Принимает дробное число.
+### `minPitch` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/optional.png?raw=true" width="60px" alt="status"/>
+> Version: `1.0.0` | Type: `Double` | Example: `1.5` | Default Value: `1.0`
 
-### `maxPitch`
-> Версия: 1.0.0 | Значение по умолчанию: 1.0
+Indicates min value of sound pitch.
 
-Указывает максимальное значение тональности звука. Принимает дробное число.
+### `maxPitch` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/optional.png?raw=true" width="60px" alt="status"/>
+> Version: `1.0.0` | Type: `Double` | Example: `1.5` | Default Value: `1.0`
 
-### `volume`
-> Версия: 1.0.0 | Значение по умолчанию: 1.0
+Indicates max value of sound pitch.
 
-Указывает громкость звука. Принимает дробное число.
+### `volume` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/optional.png?raw=true" width="60px" alt="status"/>
+> Version: `1.0.0` | Type: `Double` | Example: `1.5` | Default Value: `1.0`
 
-## Описание параметров объекта 'entity'
-### `id` ![required](https://www.iconsdb.com/icons/download/red/star-11-16.ico)
-> Версия: 1.0.0
+Indicates volume of sound.
 
-Указывает тип сущности. Принимает строку (например `'minecraft:player'`).
+## About 'entity' Object
+### `id` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/optional.png?raw=true" width="60px" alt="status"/>
+> Version: `1.0.0` | Type: `String` | Example: `minecraft:pig`
 
-### `name`
-> Версия: 1.0.0
+Indicates an entity type. If not present, PatPat mod will pass comparing this option.
 
-Указывает имя сущности. Имя сущности это строка, которая отображается над ней при наведении (Либо имя игрока, либо сущность с биркой), не имя типа сущности. Если имя не указано, то анимация будет работать на сущности с любым именем. Принимает строку.
+### `name` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/optional.png?raw=true" width="60px" alt="status"/>
+> Version: `1.0.0` | Type: `String` | Example: `My Cute Dog`
 
-### `uuid`
-> Версия: 1.0.0
+Indicates an entity name. Entity name means entity name, not entity type name. For example, I named my dog to `My Cute Dog` and I want to use my animation only for entities, which has this name, then I should write here `My Cute Dog`.
 
-Указывает uuid сущности (уникальный идентификатор). Это можно использовать например на игроке, даже если он поменяет имя, идентификатор его сохранится и анимация продолжит с ним. Если идентификатор не указан, то анимация будет работать на сущности с любым идентификатором. Принимает строку (Например `'192e3748-12d5-4573-a8a5-479cd394a1dc'`).
+### `uuid` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/optional.png?raw=true" width="60px" alt="status"/>
+> Version: `1.0.0` | Type: `String` | Example: `192e3748-12d5-4573-a8a5-479cd394a1dc`
 
-## Пример файла конфигурации
+Indicates entity UUID. Usually you will use it to specify your animation on a specific player, which has its own unique UUID. For example, I want to use my animation only at player `LopyMine`, I will write here his UUID: `192e3748-12d5-4573-a8a5-479cd394a1dc`.
+
+## Example of Custom Animation Settings
+
+PatPat Mod has own example of Custom Animation Settings, you can look at it [here]().
+
+## Creating Own Custom Animation Settings File
+
+Well, now we know what options exist.
+
+1) Let's try to create our own simple settings file based on this [example](#example-of-custom-animation-settings):
+
+`animated_piston.json5`
 ```json5
 {
 	"version": "1.0.0",
-	"priority": 1, // Опционально, по умолчанию 0
-
 	"animation": {
-		"texture": "patpat:textures/test1/custom_hand.png",
-		"duration": 230, // Длительность анимации в миллисекундах
+		"texture": "patpat:textures/animated_piston.png",
+		"duration": 300,
 		"frame": {
-			"totalFrames": 3, // Количество кадров в текстуре
-			"frameWidth": 161, // Ширина кадра в мире, относительно ширины кадра текстуры
-			"frameHeight": 161, // Высота кадра в мире, относительно ширины кадра текстуры
-			"offsetX": 0, // Опционально, по умолчанию 0, поддерживает числа через точку, например 0.543, 0.2, 0.00002
-			"offsetY": 0, // Опционально, по умолчанию 0, поддерживает числа через точку, например 0.543, 0.2, 0.00002
-			"offsetZ": 0  // Опционально, по умолчанию 0, поддерживает числа через точку, например 0.543, 0.2, 0.00002
-		},
-		"sound": {
-			"id": "patpat:bonk",
-			"minPitch": 0.9, // Опционально, по умолчанию 1
-			"maxPitch": 1.2, // Опционально, по умолчанию 1
-			"volume": 2.5 // Опционально, по умолчанию 1
-		}, // Или вы можете использовать "sound": "patpat:bonk"
-	},
+			"totalFrames": 5,
 
-	"override": false, // Опционально, по умолчанию 'false'
-	"blacklist": false, // Опционально, по умолчанию 'false'
+			"scaleX": 1,
+			"scaleY": 1,
 
-	"entities": [
-		"minecraft:goat",
-		"minecraft:cat",
-		{
-			"id": "minecraft:player",
-			"name": "LopyMine", // Опционально
-			"uuid": "192e3748-12d5-4573-a8a5-479cd394a1dc" // Опционально
-		},
-		{
-			"id": "minecraft:player",
-			"name": "nikita51", // Опционально
-			"uuid": "7b829ed59b74428f9b4dede06975fbc1" // Опционально
+			"offsetX": 0,
+			"offsetY": 0,
+			"offsetZ": 0
 		}
-	], // Также вы можете использовать "entities": "minecraft:goat", для одной сущности
+	},
+	"entities": [
+		"minecraft:zombie"
+	]
 }
 ```
 
-## Custom Animations Priority
-Yes, each custom animation has own priority.
-When someone interacting with entity, the first custom animation will be used that meets three criteria:
-- Entity Type
-- Entity Name (if present in custom animation)
-- Entity UUID (if present in custom animation).
+2) Let's save it in the same directory where we saved the texture:
 
-If there are some custom animations that meets the criteria, then the order is adjusted as follows:
-* If custom animations are in different resource packs, then will be used custom animation from resourcepack with a higher priority will be used
-* If custom animations are in the same resource pack, then will be used custom animation with the higher [priority](#priority).
-* * If the priority is the same, then it's sorted based on the file path.
+<img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/creating_animation_config.png?raw=true" width="600px" alt="showcase"/>
+
+3) Let's try to load our resource pack in game and pat zombie
+
+<p><a href="https://youtu.be/sst0NKRAGnQ">
+<img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/video_preview_1.png?raw=true" width="450px" alt="showcase" title="*Open Video on YouTube*"/>
+</a></p>
+
+4) How we can see it works, but we don't hear any sounds because we forgot to add custom sound for our animation. Let's do it:
 
 # Custom Animation Sound(s)
 
+And finally, let's try to add our own sound for custom animation. Actually, there is nothing new if you ever added custom sounds to game with resource packs.
 
+## Converting Sound From `.mp3` to `.ogg`
 
+1) First, we will need to get our sound. For example, I downloaded the piston activation sound from Internet, but it's `.mp3` which is wrong us.
+
+<img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/adding_sound_2.png?raw=true" width="600px" alt="showcase"/>
+
+2) Because we will need to convert our sound from `.mp3` to `.ogg`. For it, you can use any online converter.
+
+<img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/adding_sound_1.png?raw=true" width="600px" alt="showcase"/>
+
+3) Good, now we have the right sound. All that remains is to register this sound.
+
+## Registering Sound
+
+1) First, we need to put this sound to `assets/namespace/sounds/` folder, for us `namespace` will be `patpat` folder.
+   Second, we need to create file at `assets/namespace/sounds.json` and register our sound it. You can read this [wiki](https://minecraft.fandom.com/wiki/Sounds.json) to know more about this file.
+
+<img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/adding_sound_0.png?raw=true" width="600px" alt="showcase"/>
+
+Here is a simple example of this file content:
+
+`sounds.json`
+```json
+{
+	"here_you_must_write_unique_sound_id": {
+		"sounds": [
+			"namespace:here_you_must_write_your_sound_name_from_sounds_folder"
+		]
+	}
+}
+```
+
+2) Let's edit it for us:
+
+`sounds.json`
+```json
+{
+	"patpat_piston_sound_id": {
+		"sounds": [
+			"patpat:piston_sound"
+		]
+	}
+}
+```
+
+3) Finally, let's tell PatPat Mod, which sound we want to play with animation.
+   For it, we need to edit `animated_piston.json5`.
+   Also, we will specify min/max pitch, and volume for our sound.
+
+Here is what we want to add:
+
+`animated_piston.json5`
+```json5
+{
+	// ...
+	"animation": {
+		// ...
+		"sound": {
+			"id": "patpat:patpat_piston_sound_id",
+			"min_pitch": 0.5,
+			"max_pitch": 1.5,
+			"volume": 0.8
+		},
+		// ...
+	}
+	// ...
+}
+```
+
+<details>
+<summary>See Full File</summary>
+<br>
+
+`animated_piston.json5`
+```json5
+{
+	"version": "1.0.0",
+	"animation": {
+		"texture": "patpat:textures/animated_piston.png",
+		"duration": 300,
+
+		"sound": {
+			"id": "patpat:patpat_piston_sound_id",
+			"min_pitch": 0.5,
+			"max_pitch": 1.5,
+			"volume": 0.8
+		},
+
+		"frame": {
+			"totalFrames": 5,
+
+			"scaleX": 1,
+			"scaleY": 1,
+
+			"offsetX": 0,
+			"offsetY": 0,
+			"offsetZ": 0
+		}
+	},
+	"entities": [
+		"minecraft:zombie"
+	]
+}
+```
+
+</details>
+
+4) So, let's test our ready-to-use resource pack!
+
+<p><a href="https://youtu.be/rNBidvtxwKg">
+<img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/video_preview_2.png?raw=true" width="450px" alt="showcase" title="*Open Video on YouTube*"/>
+</a></p>
+
+## Example Ready-To-Use Resource Pack
+
+If you want, you can download ready-to-use resource pack with custom animation **[here]()**. This resource pack was based on this wiki. You can do whatever you want with it for free, use/change, etc.
