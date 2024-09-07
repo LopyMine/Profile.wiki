@@ -384,9 +384,9 @@ Here is what we want to add:
 <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/video_preview_2.png?raw=true" width="450px" alt="showcase" title="*Open Video on YouTube*"/>
 </a></p>
 
-# Example Ready-To-Use Resource Pack
+# Ready-To-Use Resource Pack
 
-If you want, you can download ready-to-use resource pack with custom animation **[here](https://github.com/LopyMine/Profile/tree/main/files/Ready-To-Use%20Resource%20Pack)**. This resource pack was based on this wiki. You can do whatever you want with it for free, use/change, etc.
+If you want, you can download ready-to-use resource pack with custom animation what we made by this wiki **[here](https://github.com/LopyMine/Profile/tree/main/files/Ready-To-Use%20Resource%20Pack)**. You can do whatever you want with it for free, use/change, etc.
 
 # Template Resource Pack
 
