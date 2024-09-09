@@ -1,1 +1,1 @@
-![Test](https://cdn.modrinth.com/data/cached_images/32dd1cf4406f8230c267d243fd4a27d2af2091e0.png)
+![Test](https://cdn.modrinth.com/data/cached_images/e19239d3e09581cb7bfae1ee079dd006144f5a81.png)
