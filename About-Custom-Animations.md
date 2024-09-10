@@ -8,8 +8,8 @@ Let's try to create our own resource pack with custom animation for PatPat Mod.
 **To get started, I recommend downloading this template resource pack [here](#template-resource-pack) (it's wiki link). This is optional.**
 
 <p><a href="https://github.com/LopyMine/Profile/wiki/Creating-Animation-Texture">
-<img src="https://cdn.modrinth.com/data/cached_images/6f80a2407deea3ac9984186cb0f0ebadb252ccd1.png" align="left" width="365px" alt="showcase"/>
+<img src="https://cdn.modrinth.com/data/cached_images/6f80a2407deea3ac9984186cb0f0ebadb252ccd1.png" align="left" width="345px" alt="showcase"/>
 </a></p>
 
-<p><a href="https://github.com/LopyMine/Profile/wiki/Creating-Animation-Texture"> <img src="https://cdn.modrinth.com/data/cached_images/539fa6db732d4abd43b9487c2cce05da6430cb46.png" width="365px" alt="showcase"/>
+<p><a href="https://github.com/LopyMine/Profile/wiki/Creating-Animation-Texture"> <img src="https://cdn.modrinth.com/data/cached_images/539fa6db732d4abd43b9487c2cce05da6430cb46.png" width="345px" alt="showcase"/>
 </a></p>
