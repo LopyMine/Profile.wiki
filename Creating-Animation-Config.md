@@ -227,3 +227,7 @@ Well, now we know what options exist.
 </a></p>
 
 4) How we can see it works, but we don't hear any sounds because we forgot to add custom sound for our animation. Let's do it:
+
+
+---
+> **Go To Next >>> [Adding Animation Sound(s)](https://github.com/LopyMine/Profile/wiki/Adding-Animation-Sound(s))**
