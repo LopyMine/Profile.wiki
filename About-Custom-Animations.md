@@ -1,5 +1,3 @@
-# About Custom Animations
-
 Custom Animation in PatPat mod can be created through vanilla resource packs. Basically, your resource pack must have two main files, it's:
 - Animation Texture
 - Animation Config
