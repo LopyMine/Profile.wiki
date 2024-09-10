@@ -4,7 +4,7 @@
 - [Getting Started](https://github.com/LopyMine/Profile/wiki/About-Custom-Animations)
 - [Creating Animation Texture](https://github.com/LopyMine/Profile/wiki/Creating-Animation-Texture)
 - [Creating Animation Config](https://github.com/LopyMine/Profile/wiki/Creating-Animation-Config)
-- [Adding Animation Sounds(s)](https://github.com/LopyMine/Profile/wiki/Creating-Animation-Sound(s))
+- [Adding Animation Sounds(s)](https://github.com/LopyMine/Profile/wiki/Adding-Animation-Sound(s))
 
 ### Examples
 - [Template Resource Pack](https://github.com/LopyMine/Profile/wiki/Template-Resource-Pack)
