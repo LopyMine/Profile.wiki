@@ -10,12 +10,12 @@ Let's try to create our own resource pack with custom animation for PatPat Mod.
 <p>
 
 <a href="https://github.com/LopyMine/Profile/wiki/Creating-Animation-Texture1">
-<img style="vertical-align: left" src="https://cdn.modrinth.com/data/cached_images/6f80a2407deea3ac9984186cb0f0ebadb252ccd1.png" width="345px" alt="showcase"/>
+<img style="vertical-align: left" src="https://github.com/user-attachments/assets/694ba468-d589-494f-b31a-bb96f3e48c68" width="345px" alt="showcase"/>
 </a>
-<img style="vertical-align: left" src="https://cdn.modrinth.com/data/cached_images/87f9b5df1c7556b37fb036c04b0979965b2e9721_0.webp" width="10px" alt="showcase"/>
+<img style="vertical-align: left" src="https://github.com/user-attachments/assets/56794abc-206a-4127-9f97-8850473170cf" width="10px" alt="showcase"/>
 
 <a href="https://github.com/LopyMine/Profile/wiki/Creating-Animation-Texture2">
-<img style="vertical-align: left" src="https://cdn.modrinth.com/data/cached_images/539fa6db732d4abd43b9487c2cce05da6430cb46.png" width="345px" alt="showcase"/>
+<img style="vertical-align: left" src="https://github.com/user-attachments/assets/3fb3290d-d9ed-495a-8821-9466ceec197a" width="345px" alt="showcase"/>
 </a>
 
 </p>
