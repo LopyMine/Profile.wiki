@@ -122,7 +122,7 @@ Here is what we want to add:
 </a>
 <img style="vertical-align: left" src="https://github.com/user-attachments/assets/56794abc-206a-4127-9f97-8850473170cf" width="10px" alt="showcase"/>
 
-<a href="https://github.com/LopyMine/Profile/wiki/Examples">
+<a href="https://github.com/LopyMine/Profile/wiki/Ready%E2%80%90To%E2%80%90Use-Resource-Pack">
 <img style="vertical-align: left" src="https://github.com/user-attachments/assets/63b6b482-0936-48e6-9142-d0df19cf42ce" width="345px" alt="showcase"/>
 </a>
 
