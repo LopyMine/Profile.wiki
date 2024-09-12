@@ -15,7 +15,7 @@ Indicates a version of the config file. This is necessary so that in the future 
 
 Indicates priority of custom animation. Specify a number from `-2147483648` to `2147483647`.
 
-**Try to avoid MIN and MAX values, range [-10000, 10000] is more than enough!**
+Try to avoid MIN and MAX values, range [-10000, 10000] is more than enough!
 
 <details>
 <summary>How Priority Works?</summary>
@@ -65,7 +65,7 @@ Contains entities on which this animation will play. You can set it to `all` to 
 
 Contains a path to texture that will be used on playing animation.
 
-**All animation textures should be in 'textures/' folder, because mod will search texture in this folder!**
+All animation textures should be in 'textures/' folder, because mod will search texture in this folder!
 
 ---
 
