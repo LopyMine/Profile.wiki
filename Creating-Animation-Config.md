@@ -230,4 +230,16 @@ Well, now we know what options exist.
 
 
 ---
-> **Go To Next >>> [Adding Animation Sound(s)](https://github.com/LopyMine/Profile/wiki/Adding-Animation-Sound(s))**
+
+<p>
+
+<a href="https://github.com/LopyMine/Profile/wiki/Creating-Animation-Texture">
+<img style="vertical-align: left" src="https://github.com/user-attachments/assets/7648cb27-d407-49cd-abc7-e5710abe1f32" width="345px" alt="showcase"/>
+</a>
+<img style="vertical-align: left" src="https://github.com/user-attachments/assets/56794abc-206a-4127-9f97-8850473170cf" width="10px" alt="showcase"/>
+
+<a href="https://github.com/LopyMine/Profile/wiki/Adding-Animation-Sound(s)">
+<img style="vertical-align: left" src="https://github.com/user-attachments/assets/cda02ae2-7c45-462b-a20d-a9cb2135361a" width="345px" alt="showcase"/>
+</a>
+
+</p>
