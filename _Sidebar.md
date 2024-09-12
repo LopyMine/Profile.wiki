@@ -1,4 +1,4 @@
-![Test](https://cdn.modrinth.com/data/cached_images/853d0bc99ca6462b169ac853bfde2ca5ee9a9406.png)
+![banner](https://github.com/user-attachments/assets/33ef4349-284e-4650-98f0-d947387d765c)
 
 ## Creating Custom Animations
 - [Getting Started](https://github.com/LopyMine/Profile/wiki/Getting-Started-%E2%80%A2-About-Custom-Animations)
