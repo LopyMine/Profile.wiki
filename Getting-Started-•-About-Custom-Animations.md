@@ -1,11 +1,11 @@
-Custom Animation in PatPat mod can be created through vanilla resource packs. Basically, your resource pack must have two main files, it's:
-- Animation Texture
-- Animation Config
-- (**Optional**) Animation Sound(s)
+Custom Animation in PatPat mod can be created by using vanilla resource packs. Basically, your resource pack must have three main files, it's:
+- Animation Texture <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/required.png?raw=true" width="60px" alt="status"/>
+- Animation Config <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/required.png?raw=true" width="60px" alt="status"/>
+- Animation Sound(s) <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/optional.png?raw=true" width="60px" alt="status"/>
 
 Let's try to create our own resource pack with custom animation for PatPat Mod.
 
-**To get started, I recommend downloading this template resource pack [here](#template-resource-pack) (it's wiki link). This is optional.**
+To get started, I recommend downloading this template resource pack [here](#template-resource-pack) (it's wiki link). This is optional.
 
 ---
 
