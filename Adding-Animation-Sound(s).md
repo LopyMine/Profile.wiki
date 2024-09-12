@@ -112,3 +112,18 @@ Here is what we want to add:
 <p><a href="https://youtu.be/rNBidvtxwKg">
 <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/video_preview_2.png?raw=true" width="450px" alt="showcase" title="*Open Video on YouTube*"/>
 </a></p>
+
+---
+
+<p>
+
+<a href="https://github.com/LopyMine/Profile/wiki/Creating-Animation-Config">
+<img style="vertical-align: left" src="https://github.com/user-attachments/assets/54f3e415-214a-4a47-960d-f3b7ac4b5001" width="345px" alt="showcase"/>
+</a>
+<img style="vertical-align: left" src="https://github.com/user-attachments/assets/56794abc-206a-4127-9f97-8850473170cf" width="10px" alt="showcase"/>
+
+<a href="https://github.com/LopyMine/Profile/wiki/Examples">
+<img style="vertical-align: left" src="https://github.com/user-attachments/assets/63b6b482-0936-48e6-9142-d0df19cf42ce" width="345px" alt="showcase"/>
+</a>
+
+</p>
