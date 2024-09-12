@@ -1,1 +1,13 @@
-If you want, you can download template resource pack [Creating Animation Texture](https://github.com/LopyMine/Profile/wiki/Creating-Animation-Texture) . This resource pack just contains some folders and files which you will need to edit. You can do whatever you want with it for free, use/change, etc.
+If you want, you can download template resource pack for your custom animations. This resource pack just contains some folders and files which you will need to edit. You can do whatever you want with it for free, use/change, etc.
+
+# Resource Pack Structure
+```
+.
+└── Piston/
+    ├── assets/
+    │   └── patpat/
+    │       ├── sounds.json
+    │       ├── sounds
+    │       └── texture
+    └── pack.mcmeta
+```
