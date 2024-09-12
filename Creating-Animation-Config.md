@@ -2,7 +2,7 @@ Now we need to create a config file for our animation. It can be only `.json` an
 
 1) First, let's find out what options exist:
 
-## Main Options
+## — Main Options — 
 ### `version` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/required.png?raw=true" width="60px" alt="status"/>
 > Version: `1.0.0` | Type: `String` | Example: `1.5.2`
 
@@ -57,9 +57,7 @@ Switch `entities` list to whitelist[false] mode, or blacklist[true].
 
 Contains entities on which this animation will play. You can set it to `all` to select all entities.
 
----
-
-## About "animation" Object
+## — About "animation" Object — 
 ### `texture` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/required.png?raw=true" width="60px" alt="status"/>
 > Version: `1.0.0` | Type: `String` | Example: `patpat:textres/path/to/texture.png`
 
@@ -88,9 +86,7 @@ Contains frame settings, like total frames count, offsets, scaling, etc.
 
 Indicates a sound that will be played with animation, and optionally sound min/max pitch and volume.
 
----
-
-## About "frame" Object
+## — About "frame" Object — 
 ### `totalFrames` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/required.png?raw=true" width="60px" alt="status"/>
 > Version: `1.0.0` | Type: `Integer` | Example: `5`
 
@@ -131,9 +127,7 @@ Indicates texture offset by Y axis.
 
 Indicates texture offset by Z axis.
 
----
-
-## About 'sound' Object
+## — About 'sound' Object — 
 ### `id` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/required.png?raw=true" width="60px" alt="status"/>
 > Version: `1.0.0` | Type: `String` | Example: `patpat:pat_sound`
 
@@ -160,9 +154,7 @@ Indicates max value of sound pitch.
 
 Indicates volume of sound.
 
----
-
-## About 'entity' Object
+## — About 'entity' Object — 
 ### `id` <img src="https://github.com/LopyMine/Profile/blob/main/img/wiki/optional.png?raw=true" width="60px" alt="status"/>
 > Version: `1.0.0` | Type: `String` | Example: `minecraft:pig`
 
